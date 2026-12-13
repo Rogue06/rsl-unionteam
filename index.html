@@ -133,20 +133,20 @@
         .clan-chip.on .chip-check { opacity: 1; }
         /* Couleurs reprises des rôles Discord, pour que les habitués
            reconnaissent un clan à sa teinte sans lire le nom. */
-        .clan-chip.on[data-clan="gold"] { color: #f0b232; }
+        .clan-chip.on[data-clan="gold"] { color: #b8c5d6; }
         .clan-chip.on[data-clan="silver"] { color: #c4c9ce; }
         /* Bleu Discord éclairci : la teinte du rôle est trop sombre sur le
            fond des pastilles pour rester lisible. */
-        .clan-chip.on[data-clan="savage"] { color: #5b74e8; }
+        .clan-chip.on[data-clan="savage"] { color: #f0b232; }
         .clan-chip.on[data-clan="bronze"] { color: #c87f3a; }
 
         /* IDENTITE COULEUR PAR CLAN
            --clan sert au liseré et au fond teinté, --clan-text au titre :
            le fond des cartes est plus clair que celui des pastilles, donc la
            teinte du liseré n'y passe pas le seuil de lisibilité en texte. */
-        #card_gold   { --clan: #f0b232; --clan-soft: rgba(240, 178, 50, 0.05);  --clan-text: #f0b232; }
+        #card_gold   { --clan: #b8c5d6; --clan-soft: rgba(184, 197, 214, 0.07); --clan-text: #d0dbe8; }
         #card_silver { --clan: #a9b0b8; --clan-soft: rgba(196, 201, 206, 0.05); --clan-text: #c4c9ce; }
-        #card_savage { --clan: #5b74e8; --clan-soft: rgba(91, 116, 232, 0.07);  --clan-text: #8093ee; }
+        #card_savage { --clan: #f0b232; --clan-soft: rgba(240, 178, 50, 0.05); --clan-text: #f0b232; }
         #card_bronze { --clan: #c87f3a; --clan-soft: rgba(200, 127, 58, 0.06);  --clan-text: #d18f4e; }
 
         .module-card[id^="card_"] {
@@ -481,9 +481,9 @@
                     </div>
                 </div>
                 <div class="clan-chips">
-                    <button class="clan-chip" data-clan="gold" id="chip_gold" onclick="toggleClan('gold')"><span class="chip-check">✔</span> 👑 Gold</button>
+                    <button class="clan-chip" data-clan="gold" id="chip_gold" onclick="toggleClan('gold')"><span class="chip-check">✔</span> 💎 Platine</button>
+                    <button class="clan-chip" data-clan="savage" id="chip_savage" onclick="toggleClan('savage')"><span class="chip-check">✔</span> 👑 Gold</button>
                     <button class="clan-chip" data-clan="silver" id="chip_silver" onclick="toggleClan('silver')"><span class="chip-check">✔</span> 🐺 Silver</button>
-                    <button class="clan-chip" data-clan="savage" id="chip_savage" onclick="toggleClan('savage')"><span class="chip-check">✔</span> 🦁 Savage</button>
                     <button class="clan-chip" data-clan="bronze" id="chip_bronze" onclick="toggleClan('bronze')"><span class="chip-check">✔</span> 🥉 Bronze</button>
                 </div>
             </div>
@@ -500,7 +500,7 @@
 
             <div class="module-card" id="card_gold" onfocusin="syncFocus('preview_gold')">
                 <div class="card-head">
-                    <h3>👑 UNION TEAM GOLD</h3>
+                    <h3>💎 UNION TEAM PLATINE</h3>
                     <div class="card-head-right">
                         <span class="card-state" id="state_gold">Dans l'annonce</span>
                         <label class="switch">
@@ -519,6 +519,31 @@
                     <div class="field"><label>Clash Hydre</label><input type="text" id="g_chy" value="650M" data-default="650M"></div>
                     <div class="field"><label>Clash Chimère</label><input type="text" id="g_cch" value="500M" data-default="500M"></div>
                     <div class="field"><label>Places</label><input type="text" id="g_pl" value="à déterminer" data-default="à déterminer"></div>
+                </div>
+                </div>
+            </div>
+
+            <div class="module-card" id="card_savage" onfocusin="syncFocus('preview_savage')">
+                <div class="card-head">
+                    <h3>👑 UNION TEAM GOLD</h3>
+                    <div class="card-head-right">
+                        <span class="card-state" id="state_savage">Dans l'annonce</span>
+                        <label class="switch">
+                            <input type="checkbox" id="tg_savage" checked onchange="setClan('savage', this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="card-off-hint">Clan retiré de l'annonce. Les valeurs sont conservées.</div>
+                <div class="card-body">
+                <div class="grid-inputs">
+                    <div class="field"><label>BDC</label><input type="text" id="sv_bdc" value="UNM / NM" data-default="UNM / NM"></div>
+                    <div class="field"><label>Hydre</label><input type="text" id="sv_hy" value="Normal / Difficile / Brutal / Cauchemar" data-default="Normal / Difficile / Brutal / Cauchemar"></div>
+                    <div class="field"><label>Chimère</label><input type="text" id="sv_ch" value="Difficile & Cauchemar tombent & UNM en cours" data-default="Difficile & Cauchemar tombent & UNM en cours"></div>
+                    <div class="field"><label>CvC</label><input type="text" id="sv_cvc" value="80k RP / 50k NRP" data-default="80k RP / 50k NRP"></div>
+                    <div class="field"><label>Clash Hydre</label><input type="text" id="sv_chy" value="80M" data-default="80M"></div>
+                    <div class="field"><label>Clash Chimère</label><input type="text" id="sv_cch" value="100M" data-default="100M"></div>
+                    <div class="field"><label>Places</label><input type="text" id="sv_pl" value="2 à 3 places dispo" data-default="2 à 3 places dispo"></div>
                 </div>
                 </div>
             </div>
@@ -543,31 +568,6 @@
                     <div class="field"><label>CvC</label><input type="text" id="s_cvc" value="100k RP / 50k NRP" data-default="100k RP / 50k NRP"></div>
                     <div class="field"><label>Clash Hydre</label><input type="text" id="s_chy" value="50M" data-default="50M"></div>
                     <div class="field"><label>Places</label><input type="text" id="s_pl" value="à déterminer" data-default="à déterminer"></div>
-                </div>
-                </div>
-            </div>
-
-            <div class="module-card" id="card_savage" onfocusin="syncFocus('preview_savage')">
-                <div class="card-head">
-                    <h3>🦁 UNION TEAM SAVAGE</h3>
-                    <div class="card-head-right">
-                        <span class="card-state" id="state_savage">Dans l'annonce</span>
-                        <label class="switch">
-                            <input type="checkbox" id="tg_savage" checked onchange="setClan('savage', this.checked)">
-                            <span class="slider"></span>
-                        </label>
-                    </div>
-                </div>
-                <div class="card-off-hint">Clan retiré de l'annonce. Les valeurs sont conservées.</div>
-                <div class="card-body">
-                <div class="grid-inputs">
-                    <div class="field"><label>BDC</label><input type="text" id="sv_bdc" value="UNM / NM" data-default="UNM / NM"></div>
-                    <div class="field"><label>Hydre</label><input type="text" id="sv_hy" value="Normal / Difficile / Brutal / Cauchemar" data-default="Normal / Difficile / Brutal / Cauchemar"></div>
-                    <div class="field"><label>Chimère</label><input type="text" id="sv_ch" value="Difficile & Cauchemar tombent & UNM en cours" data-default="Difficile & Cauchemar tombent & UNM en cours"></div>
-                    <div class="field"><label>CvC</label><input type="text" id="sv_cvc" value="80k RP / 50k NRP" data-default="80k RP / 50k NRP"></div>
-                    <div class="field"><label>Clash Hydre</label><input type="text" id="sv_chy" value="80M" data-default="80M"></div>
-                    <div class="field"><label>Clash Chimère</label><input type="text" id="sv_cch" value="100M" data-default="100M"></div>
-                    <div class="field"><label>Places</label><input type="text" id="sv_pl" value="2 à 3 places dispo" data-default="2 à 3 places dispo"></div>
                 </div>
                 </div>
             </div>
@@ -798,10 +798,10 @@ const store = {
 let activeClans = { gold: true, silver: true, savage: true, bronze: true };
 
 // Ordre d'affichage dans l'annonce (le plus fort d'abord)
-const CLAN_ORDER = ['gold', 'silver', 'savage', 'bronze'];
-// Ordre de progression, celui qu'on cite dans les phrases "Bronze → Gold"
-const CLAN_PROGRESSION = ['bronze', 'savage', 'silver', 'gold'];
-const CLAN_LABEL = { gold: 'Gold', silver: 'Silver', savage: 'Savage', bronze: 'Bronze' };
+const CLAN_ORDER = ['gold', 'savage', 'silver', 'bronze'];
+// Ordre de progression, celui qu'on cite dans les phrases "Bronze → Platine"
+const CLAN_PROGRESSION = ['bronze', 'silver', 'savage', 'gold'];
+const CLAN_LABEL = { gold: 'Platine', silver: 'Silver', savage: 'Gold', bronze: 'Bronze' };
 
 function clansIn(order) { return order.filter(k => activeClans[k]); }
 function clanCount() { return clansIn(CLAN_ORDER).length; }
@@ -939,14 +939,14 @@ function clansOuvertsPhrase(compressed) {
 
 function bronzeMotivation(compressed) {
     return compressed
-        ? `• Monter vers **Silver**, puis **Gold**`
-        : `• Motivation pour monter vers **Silver**, puis **Gold**`;
+        ? `• Monter vers **Silver**, puis **Gold** et **Platine**`
+        : `• Motivation pour monter vers **Silver**, puis **Gold** et **Platine**`;
 }
 
 function progressionLine(compressed) {
     return compressed
-        ? `:heavy_check_mark: Progression Bronze → Gold`
-        : `:heavy_check_mark: Une vraie progression **de Bronze jusqu’à Gold**`;
+        ? `:heavy_check_mark: Progression Bronze → Platine`
+        : `:heavy_check_mark: Une vraie progression **de Bronze jusqu’à Platine**`;
 }
 
 // Assemble intro + clans + pied de page, en plaçant la coupure P1/P2 au milieu
@@ -977,7 +977,7 @@ function constructV2Text(isHtml) {
     const parts = {};
 
     parts.gold = anc('preview_gold')
-        + `:fire:** UNION TEAM GOLD (Top niveau)**\n\n`
+        + `:fire:** UNION TEAM PLATINE (Top niveau)**\n\n`
         + `:boom: BDC : ${v('g_bdc')} → tombent tous les jours\n`
         + `:dragon: **Hydre** : ${v('g_hy')} → tout tombe\n`
         + `:smiling_imp:** Chimère** : ${v('g_ch')}\n\n`
@@ -1003,7 +1003,7 @@ function constructV2Text(isHtml) {
         + `:pushpin: ** Place(s) disponible(s) **: ${v('s_pl')}`;
 
     parts.savage = anc('preview_savage')
-        + `:fire:** UNION TEAM SAVAGE **\n\n`
+        + `:fire:** UNION TEAM GOLD **\n\n`
         + `:boom: **BDC** : ${v('sv_bdc')} → tombent tous les jours\n`
         + `:dragon: **Hydre** : ${v('sv_hy')} → tout tombe\n`
         + `:smiling_imp:** Chimère** : ${v('sv_ch')} \n\n`
@@ -1095,7 +1095,7 @@ function constructCompressedText(withAnchors = false) {
     const parts = {};
 
     // GOLD - sans Frapper, Quotas minimum, Activité, Ambiance
-    parts.gold = anc('preview_gold') + `:fire:** UNION TEAM GOLD (Top niveau)**\n\n`
+    parts.gold = anc('preview_gold') + `:fire:** UNION TEAM PLATINE (Top niveau)**\n\n`
         + `:boom: BDC : ${val('g_bdc')} → tombent tous les jours\n`
         + `:dragon: **Hydre** : ${val('g_hy')} → tout tombe\n`
         + `:smiling_imp:** Chimère** : ${val('g_ch')}\n\n`
@@ -1120,7 +1120,7 @@ function constructCompressedText(withAnchors = false) {
         + `place(s)=${getPlaceCompact(getValRaw('s_pl'))}`;
 
     // SAVAGE
-    parts.savage = anc('preview_savage') + `:fire:** UNION TEAM SAVAGE **\n\n`
+    parts.savage = anc('preview_savage') + `:fire:** UNION TEAM GOLD **\n\n`
         + `:boom: **BDC** : ${val('sv_bdc')} → tombent tous les jours\n`
         + `:dragon: **Hydre** : ${val('sv_hy')} → tout tombe\n`
         + `:smiling_imp:** Chimère** : ${val('sv_ch')}\n\n`
